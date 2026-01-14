@@ -1,0 +1,205 @@
+# File Organizer Configuration
+
+# File Categories and Extensions
+categories:
+  Images:
+    extensions: ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.svg', '.ico', '.webp', '.heic', '.raw', '.cr2', '.nef', '.tiff', '.tif']
+    folder: 'Images'
+    subcategories:
+      Screenshots: ['screenshot', 'screen shot', 'capture']
+      Photos: ['.jpg', '.jpeg', '.heic', '.raw']
+      Graphics: ['.svg', '.ai', '.psd']
+  
+  Videos:
+    extensions: ['.mp4', '.avi', '.mkv', '.mov', '.wmv', '.flv', '.webm', '.m4v', '.mpg', '.mpeg', '.3gp']
+    folder: 'Videos'
+    subcategories:
+      Movies: ['movie', 'film']
+      Clips: ['clip', 'recording']
+  
+  Audio:
+    extensions: ['.mp3', '.wav', '.flac', '.aac', '.ogg', '.wma', '.m4a', '.opus', '.aiff']
+    folder: 'Music'
+    subcategories:
+      Podcasts: ['podcast']
+      Audiobooks: ['audiobook']
+  
+  Documents:
+    extensions: ['.pdf', '.doc', '.docx', '.txt', '.rtf', '.odt', '.pages']
+    folder: 'Documents'
+    subcategories:
+      PDFs: ['.pdf']
+      Word: ['.doc', '.docx']
+      Text: ['.txt', '.md', '.rtf']
+  
+  Spreadsheets:
+    extensions: ['.xlsx', '.xls', '.csv', '.ods', '.numbers']
+    folder: 'Spreadsheets'
+  
+  Presentations:
+    extensions: ['.ppt', '.pptx', '.key', '.odp']
+    folder: 'Presentations'
+  
+  Archives:
+    extensions: ['.zip', '.rar', '.7z', '.tar', '.gz', '.bz2', '.xz', '.iso']
+    folder: 'Archives'
+  
+  Code:
+    extensions: ['.py', '.js', '.java', '.cpp', '.c', '.h', '.html', '.css', '.php', '.rb', '.go', '.rs', '.swift', '.kt', '.ts', '.jsx', '.tsx', '.vue', '.sql', '.sh', '.bash', '.yaml', '.yml', '.json', '.xml', '.toml']
+    folder: 'Code'
+    subcategories:
+      Python: ['.py']
+      JavaScript: ['.js', '.jsx', '.ts', '.tsx']
+      WebDev: ['.html', '.css', '.scss']
+  
+  Executables:
+    extensions: ['.exe', '.msi', '.dmg', '.app', '.deb', '.rpm', '.apk']
+    folder: 'Applications'
+  
+  Fonts:
+    extensions: ['.ttf', '.otf', '.woff', '.woff2', '.eot']
+    folder: 'Fonts'
+  
+  eBooks:
+    extensions: ['.epub', '.mobi', '.azw', '.azw3']
+    folder: 'eBooks'
+  
+  3D:
+    extensions: ['.obj', '.fbx', '.stl', '.blend', '.3ds', '.dae']
+    folder: '3D_Models'
+
+# Smart Document Classification
+document_types:
+  Financial:
+    Bank_Statements:
+      keywords: ['bank statement', 'account statement', 'wells fargo', 'chase', 'bank of america', 'citibank', 'balance']
+      folder: 'Financial/Bank_Statements'
+    
+    Invoices:
+      keywords: ['invoice', 'bill to', 'amount due', 'invoice number', 'payment terms']
+      folder: 'Financial/Invoices'
+    
+    Receipts:
+      keywords: ['receipt', 'purchase', 'transaction', 'paid', 'thank you for your purchase']
+      folder: 'Financial/Receipts'
+    
+    Tax_Documents:
+      keywords: ['form 1040', 'w-2', 'w-4', '1099', 'tax return', 'irs', 'federal tax']
+      folder: 'Financial/Tax_Documents'
+    
+    Payslips:
+      keywords: ['payslip', 'pay stub', 'earnings statement', 'gross pay', 'net pay']
+      folder: 'Financial/Payslips'
+    
+    Insurance:
+      keywords: ['insurance', 'policy', 'premium', 'coverage', 'claim']
+      folder: 'Financial/Insurance'
+  
+  Personal:
+    Certificates:
+      keywords: ['certificate', 'certification', 'awarded to', 'completion']
+      folder: 'Personal/Certificates'
+    
+    Medical:
+      keywords: ['medical', 'patient', 'doctor', 'prescription', 'lab results', 'diagnosis', 'health']
+      folder: 'Personal/Medical'
+    
+    Legal:
+      keywords: ['agreement', 'contract', 'legal', 'terms and conditions', 'court', 'lawsuit']
+      folder: 'Personal/Legal'
+    
+    ID_Documents:
+      keywords: ['passport', 'driver license', 'identification', 'social security']
+      folder: 'Personal/ID_Documents'
+  
+  Work:
+    Resumes:
+      keywords: ['resume', 'curriculum vitae', 'cv', 'work experience', 'education', 'skills']
+      folder: 'Work/Resumes'
+    
+    Reports:
+      keywords: ['report', 'analysis', 'summary', 'findings', 'conclusion']
+      folder: 'Work/Reports'
+    
+    Presentations:
+      keywords: ['presentation', 'slides', 'pitch deck']
+      folder: 'Work/Presentations'
+
+# PII Detection Patterns
+pii_patterns:
+  ssn:
+    pattern: '\b\d{3}-\d{2}-\d{4}\b'
+    severity: 'HIGH'
+  
+  phone:
+    pattern: '\b\d{3}[-.]?\d{3}[-.]?\d{4}\b'
+    severity: 'MEDIUM'
+  
+  email:
+    pattern: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
+    severity: 'MEDIUM'
+  
+  credit_card:
+    pattern: '\b\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}\b'
+    severity: 'HIGH'
+  
+  bank_account:
+    pattern: '\b\d{8,17}\b'
+    severity: 'HIGH'
+
+# Security Rules
+security:
+  suspicious_extensions:
+    - '.exe.txt'
+    - '.pdf.exe'
+    - '.jpg.exe'
+    - '.scr'
+    - '.vbs'
+    - '.bat'
+  
+  quarantine_keywords:
+    - 'virus'
+    - 'malware'
+    - 'trojan'
+    - 'ransomware'
+  
+  max_file_size_mb: 500
+  min_file_size_bytes: 0
+
+# Auto-Rename Patterns
+rename_patterns:
+  bank_statement: 'BankStatement_{bank}_{month}_{year}.pdf'
+  invoice: 'Invoice_{company}_{date}.pdf'
+  receipt: 'Receipt_{store}_{date}.pdf'
+  tax_document: 'Tax_{form_type}_{year}.pdf'
+
+# Duplicate Detection
+duplicate_detection:
+  methods:
+    - 'hash'  # MD5/SHA256
+    - 'content'  # File content comparison
+    - 'image'  # Perceptual hash for images
+  
+  similarity_threshold: 0.95
+  
+# Processing Options
+processing:
+  skip_folders:
+    - 'node_modules'
+    - '.git'
+    - '__pycache__'
+    - 'venv'
+    - 'env'
+    - '.venv'
+  
+  skip_files:
+    - '.DS_Store'
+    - 'Thumbs.db'
+    - 'desktop.ini'
+  
+  create_dated_folders: false
+  date_format: '%Y-%m-%d'
+  
+  handle_duplicates: 'rename'  # rename, skip, overwrite
+  duplicate_suffix: '_{counter}'
+
